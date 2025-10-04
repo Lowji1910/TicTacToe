@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="menu" id="menu">
+  <h1 class="title">Tic Tac Toe</h1>
+  <div class="btn-group">
+    <button class="btn" id="startPvp">Chơi 2 người</button>
+    <button class="btn" id="startPve">Chơi với máy</button>
+    <button class="btn" id="ticGuide" style="background-color: #007bff; color: white;">Hướng dẫn</button>
+    <a class="btn ghost" id="backToMenu">Về menu</a>
+  </div>
+
+<!-- Guide modal -->
+<div class="modal hidden" id="ticGuideModal">
+  <div class="modal-card">
+    <div style="text-align:left; max-width: 520px; margin: 0 auto; color: var(--text-dark); line-height: 1.6;">
+      <p><strong>Luật chơi</strong></p>
+      <ul>
+        <li>Bàn cờ 3x3, hai người lần lượt đánh X và O. X đi trước.</li>
+        <li>Bên nào tạo được <strong>3 quân liên tiếp</strong> theo hàng, cột hoặc chéo sẽ thắng.</li>
+        <li>Nếu đi hết ô mà không ai thắng thì <strong>Hòa</strong>.</li>
+      </ul>
+      <p><strong>Cách chơi nhanh</strong></p>
+      <ul>
+        <li>Chọn "Chơi với máy" để đấu AI, cấu hình độ khó và ai đi trước.</li>
+        <li>Nhấp vào ô trống để đặt quân. Kết quả sẽ hiện ở thông báo.</li>
+      </ul>
+      <p><strong>Mẹo</strong></p>
+      <ul>
+        <li>Đi giữa trước, sau đó chiếm góc để tạo 2 hướng thắng.</li>
+        <li>Luôn chặn ngay khi đối thủ có 2 liên tiếp.</li>
+      </ul>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="ticGuideClose">Đã hiểu</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="game hidden" id="game">
+  <div class="topbar">
+    <div class="mode" id="modeLabel">Chế độ: 2 người</div>
+    <div class="turn" id="turnLabel">Lượt: X</div>
+    <div class="controls pve-only" id="pveControls">
+      <label>
+        Độ khó
+        <select id="difficultySelect">
+          <option value="easy">Dễ</option>
+          <option value="medium">Trung bình</option>
+          <option value="hard" selected>Khá</option>
+          <option value="impossible">Xuất Quỷ Nhập Thần</option>
+        </select>
+      </label>
+      <label>
+        Đi trước
+        <select id="firstPlayerSelect">
+          <option value="X" selected>X</option>
+          <option value="O">O</option>
+        </select>
+      </label>
+    </div>
+    <div class="scoreboard" id="scoreboard">
+      <span id="scoreX">X: 0</span>
+      <span id="scoreO">O: 0</span>
+      <span id="scoreD">Hòa: 0</span>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="resetGame">Đặt lại</button>
+      <button class="btn small" id="backToMenu">Về menu</button>
+    </div>
+  </div>
+  <div class="board" id="board">
+    <!-- 9 cells -->
+    {% for i in range(9) %}
+    <div class="cell" data-idx="{{ i }}"></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal hidden" id="resultModal">
+  <div class="modal-card">
+    <h2 class="result-title" id="resultTitle">Kết quả</h2>
+    <div class="modal-actions">
+      <button class="btn" id="playAgain">Chơi tiếp</button>
+      <button class="btn ghost" id="closeModal">Về trang chủ</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

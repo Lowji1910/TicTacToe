@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="menu" id="menu">
+  <h1 class="title">Cờ Caro Truyền Thống</h1>
+  <div class="btn-group">
+    <button class="btn" id="caroPvp">Người vs Người</button>
+    <button class="btn" id="caroPve">Người vs Máy</button>
+    <button class="btn" id="caroGuide">Hướng dẫn</button>
+    <a class="btn ghost" href="/">Về trang chủ</a>
+  </div>
+
+<!-- Setup modal for PvE options -->
+<div class="modal hidden" id="caroSetupModal">
+  <div class="modal-card">
+    <h2 class="result-title">Cài đặt ván PvE</h2>
+    <div class="controls" style="margin: 12px 0; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <label>
+        Độ khó
+        <select id="caroSetupDifficulty">
+          <option value="easy">Dễ</option>
+          <option value="medium">Trung bình</option>
+          <option value="hard" selected>Khó</option>
+        </select>
+      </label>
+      <label>
+        Ai đi trước
+        <select id="caroSetupFirst">
+          <option value="X" selected>X</option>
+          <option value="O">O</option>
+        </select>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="caroSetupStart">Bắt đầu</button>
+      <button class="btn ghost" id="caroSetupCancel">Hủy</button>
+    </div>
+  </div>
+  
+</div>
+</section>
+
+<section class="game hidden" id="caroGame">
+  <div class="topbar">
+    <div class="mode" id="caroModeLabel">Chế độ: 2 người</div>
+    <div class="turn" id="caroTurnLabel">Lượt: X</div>
+    <div class="scoreboard" id="caroScore">
+      <span id="caroScoreX">X: 0</span>
+      <span id="caroScoreO">O: 0</span>
+      <span id="caroScoreD">Hòa: 0</span>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="caroReset">Đặt lại</button>
+      <a class="btn small" href="/">Về menu</a>
+    </div>
+  </div>
+
+  <div class="caro-board-wrap">
+    <div class="caro-board" id="caroBoard"></div>
+  </div>
+</section>
+
+<div class="modal hidden" id="caroModal">
+  <div class="modal-card">
+    <h2 class="result-title" id="caroResult">Kết quả</h2>
+    <div class="modal-actions">
+      <button class="btn" id="caroAgain">Chơi tiếp</button>
+      <a class="btn ghost" href="/">Về trang chủ</a>
+    </div>
+  </div>
+</div>
+<!-- Guide modal -->
+<div class="modal hidden" id="caroGuideModal">
+  <div class="modal-card">
+    <h2 class="result-title">Hướng dẫn chơi Cờ Caro</h2>
+    <div style="text-align:left; max-width: 560px; margin: 0 auto; color: var(--text-dark); line-height: 1.6;">
+      <p><strong>Giới thiệu chế độ chơi</strong></p>
+      <ul>
+        <li><strong>Người vs Người (PvP)</strong>: hai người chơi luân phiên trên cùng thiết bị.</li>
+        <li><strong>Người vs Máy (PvE)</strong>: đấu với AI. Có thể chọn <em>Độ khó</em> (Dễ/Trung bình/Khó) và <em>Ai đi trước</em> (X/O).</li>
+      </ul>
+      <p><strong>Luật chơi</strong></p>
+      <ul>
+        <li>Hai bên lần lượt đánh X và O vào các ô trống.</li>
+        <li>Bên nào tạo được <strong>5 quân liên tiếp</strong> theo hàng, cột hoặc chéo sẽ <strong>thắng</strong>.</li>
+        <li>Áp dụng luật <strong>đúng 5</strong>: chuỗi thắng phải vừa 5, không được dài hơn.</li>
+      </ul>
+      <p><strong>Cách chơi nhanh</strong></p>
+      <ul>
+        <li>Ở menu, bấm "Người vs Máy" để chọn độ khó và ai đi trước, rồi bắt đầu ván.</li>
+        <li>Nhấp vào ô trống để đặt quân. Ô đang rê sẽ có hiệu ứng nổi nhẹ để dễ định vị.</li>
+        <li>AI sẽ ưu tiên <em>chặn nước nguy hiểm</em> và <em>tạo đe dọa thắng</em> khi không phải chặn.</li>
+      </ul>
+      <p><strong>Mẹo thắng nhanh</strong></p>
+      <ul>
+        <li>Tạo <em>đe dọa kép</em> (mở hai đầu) để buộc đối phương chỉ có thể đỡ một.</li>
+        <li>Bám cụm trung tâm để mở nhiều hướng tấn công; hạn chế đi lẻ loi.</li>
+      </ul>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="caroGuideClose">Đã hiểu</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/caro.js') }}"></script>
+<script>
+  // Mark this page to allow page-specific styles
+  document.body.classList.add('caro-root');
+</script>
+{% endblock %}

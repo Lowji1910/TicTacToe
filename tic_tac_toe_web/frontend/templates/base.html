@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe Pastel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <!-- Sound toggle -->
+  <button id="soundToggle" class="sound-toggle" aria-pressed="false" title="Bật/Tắt âm thanh">
+    🔈
+  </button>
+  <button id="sfxToggle" class="sound-toggle sfx" aria-pressed="false" title="Bật/Tắt hiệu ứng âm (SFX)">
+    🎵
+  </button>
+  <!-- Global audio elements -->
+  <audio id="bgm" src="{{ url_for('media', filename='loop.mp3') }}" preload="auto" loop></audio>
+  <audio id="clickSfx" src="{{ url_for('media', filename='mclick.mp3') }}" preload="auto"></audio>
+  <audio id="moveSfx" src="{{ url_for('media', filename='bubble.mp3') }}" preload="auto"></audio>
+  <script src="{{ url_for('static', filename='js/bg.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/sound.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/spa.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

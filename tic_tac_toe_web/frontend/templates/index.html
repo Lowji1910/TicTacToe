@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="menu">
+  <h1 class="title">Chọn chế độ chơi</h1>
+  <div class="btn-group">
+    <a class="btn" href="/tic">Tic-Tac-Toe (3x3)</a>
+    <a class="btn" href="/caro">Cờ caro</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Show gradient background on homepage
+  document.body.classList.add('no-panel-bg');
+  window.addEventListener('beforeunload', () => document.body.classList.remove('no-panel-bg'));
+</script>
+{% endblock %}

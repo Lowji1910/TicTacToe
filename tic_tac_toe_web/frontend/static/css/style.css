@@ -1,0 +1,300 @@
+/* Sound toggle button */
+.sound-toggle {
+  position: fixed; right: 14px; bottom: 14px; z-index: 120;
+  border: none; border-radius: 999px; padding: 10px 12px; background: rgba(255,255,255,0.7);
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  cursor: var(--cursor-pointer), pointer;
+  font-size: 18px; line-height: 1; color: var(--text-dark);
+  backdrop-filter: blur(6px);
+}
+.sound-toggle:hover { background: rgba(255,255,255,0.9); }
+.sound-toggle.sfx { bottom: 62px; }
+.btn, a, button, [role="button"], .clickable { cursor: var(--cursor-pointer), pointer; }
+
+/* Pretty selects (global) */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'><path fill='%23212121' d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px 16px;
+  padding: 10px 36px 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #CFD8DC;
+  color: var(--text-dark);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+select:hover { border-color: #B0BEC5; box-shadow: 0 4px 12px rgba(0,0,0,.10); }
+select:focus { border-color: #1976D2; box-shadow: 0 0 0 3px rgba(25,118,210,.18); }
+label { color: var(--text-dark); }
+.select-sm { padding: 8px 34px 8px 10px; border-radius: 10px; font-size: 14px; }
+input, textarea, select { cursor: var(--cursor-text), text; }
+[draggable="true"], .draggable { cursor: var(--cursor-move), move; }
+button:disabled, .disabled, [aria-disabled="true"] { cursor: var(--cursor-notallowed), not-allowed; }
+body.is-waiting, .waiting { cursor: var(--cursor-wait), wait !important; }
+.cursor-crosshair { cursor: var(--cursor-crosshair), crosshair; }
+
+/* Suggest crosshair on caro cells for better precision */
+.caro-board .caro-cell { cursor: var(--cursor-crosshair), crosshair; }
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  /* Light pastel defaults (fixed) */
+  --bg: #FAFAFA;                 /* app background (light grey) */
+  --bg-panel: #FFFFFF;           /* panels/board background */
+  --text: #212121;               /* default text (dark) */
+  --text-dark: #212121;
+
+  /* Grid and cells */
+  --grid: #BDBDBD;                /* grid line */
+  --grid-light: #90A4AE;          /* modern grey-blue */
+  --cell-hover: #FFEB3B;          /* hover highlight (bright yellow) */
+  --cell-hover-bg: rgba(255,235,59,0.35);
+
+  /* Stones */
+  --x-color: #2962FF;             /* X modern blue */
+  --x-color-alt: #E53935;         /* optional red for X */
+  --o-color: #43A047;             /* O green */
+  --o-dark: #212121;              /* alt dark */
+  --win-yellow: #FFD600;          /* winning highlight (lemon) */
+  --win-orange: #FF9800;          /* secondary winning accent */
+
+  /* Buttons */
+  --btn-primary: #1976D2;         /* primary */
+  --btn-primary-hover: #1565C0;   /* primary hover */
+  --btn-secondary: #FF7043;       /* secondary (Undo/Redo) */
+  --btn-secondary-hover: #F4511E; /* secondary hover */
+  --btn-hover-factor: 1.18;       /* brightness multiplier (visual) */
+
+  /* Notifications */
+  --notif-win: #2E7D32;
+  --notif-lose: #C62828;
+  --notif-draw: #FB8C00;
+  --notif-win-bg: #C8E6C9;
+  --notif-lose-bg: #FFCDD2;
+  --notif-backdrop: rgba(0,0,0,0.7);
+
+  --shadow: 0 10px 25px rgba(0,0,0,.35);
+
+  /* Cursors (inline SVG, cute + modern) */
+  --cursor-default: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%23212121' d='M4 3l12 7-6 1 3 6-2 1-3-6-4 3z'/></svg>") 2 2;
+  /* Clean ring pointer cursor (modern) */
+  --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><circle cx='10' cy='10' r='6' fill='rgba(25,118,210,0.12)'/><circle cx='10' cy='10' r='6.5' fill='none' stroke='%231976D2' stroke-width='1.8'/><circle cx='10' cy='10' r='2' fill='%231976D2'/></svg>") 10 10;
+  --cursor-text: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%23212121' d='M10 4h4v2h-1v12h1v2h-4v-2h1V6h-1z'/></svg>") 6 2;
+  --cursor-move: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%23F57C00' d='M11 2l-3 3h2v4H6V7L3 10l3 3v-2h4v4H8l3 3 3-3h-2v-4h4v2l3-3-3-3v2h-4V5h2z'/></svg>") 12 12;
+  --cursor-notallowed: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='none' stroke='%23C62828' stroke-width='3'/><path d='M6 6l12 12' stroke='%23C62828' stroke-width='3'/></svg>") 12 12;
+  --cursor-wait: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='none' stroke='%231976D2' stroke-width='3' stroke-dasharray='14 10'><animate attributeName='stroke-dashoffset' from='0' to='24' dur='1s' repeatCount='indefinite'/></circle></svg>") 12 12;
+  --cursor-crosshair: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='12' cy='12' r='8' fill='none' stroke='%23212121' stroke-width='2'/><path d='M12 2v5M12 17v5M2 12h5M17 12h5' stroke='%23212121' stroke-width='2' stroke-linecap='round'/></svg>") 12 12;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg); color: var(--text);
+  overflow-x: hidden;
+  cursor: var(--cursor-default), default;
+}
+
+#bg-animated {
+  position: fixed; inset: 0; z-index: -1;
+  background: var(--bg);
+}
+
+/* Slight translucent container for readability over animated background */
+
+.container {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* no-panel-bg no longer needed; container is always transparent */
+
+.title {
+  font-size: 48px; margin: 24px 0; text-align: center; color: var(--text);
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+
+.btn-group { display: grid; gap: 12px; max-width: 300px; margin: 0 auto; }
+.btn { background: var(--btn-primary); color: #FFFFFF; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.btn:hover { transform: translateY(-2px); background: var(--btn-primary-hover); box-shadow: 0 10px 24px rgba(21,101,192,.25); }
+.btn:active { transform: translateY(0); filter: brightness(.95); }
+.btn.ghost { background: var(--btn-secondary); color: #FFFFFF; border: none; }
+.btn.ghost:hover { background: var(--btn-secondary-hover); }
+.btn:disabled { background: #BDBDBD; color: var(--text-dark); cursor: not-allowed; filter: none; }
+.btn.small { padding: 8px 14px; font-size: 14px; }
+
+.menu { text-align: center; padding: 40px 0; }
+
+.topbar { display:flex; align-items:center; justify-content:space-between; margin: 6px 0 10px; color: var(--text); }
+
+/* remove legacy .cell.win (not used) */
+
+/* === Tic-Tac-Toe (3x3) === */
+.board {
+  width: min(92vw, 380px);
+  height: min(92vw, 380px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-panel);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.cell {
+  background: #FFFFFF;
+  border-radius: 12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 56px; font-weight: 800; color: var(--text);
+  position: relative; cursor: pointer; user-select: none;
+  box-shadow: inset 0 0 0 2px var(--grid-light);
+  transition: background .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+.cell:hover { background: #FFFDE7; box-shadow: inset 0 0 0 2px var(--cell-hover), 0 4px 12px rgba(21,101,192,.18); transform: translateY(-1px); }
+.cell.win { box-shadow: inset 0 0 0 3px var(--win-yellow); }
+/* Last move highlight (Tic) */
+.cell.last-x { box-shadow: inset 0 0 0 2px rgba(41,98,255,.8), 0 0 0 3px rgba(41,98,255,.15); }
+.cell.last-o { box-shadow: inset 0 0 0 2px rgba(67,160,71,.85), 0 0 0 3px rgba(67,160,71,.14); }
+
+/* Marks inside Tic cells */
+.mark { position: relative; display: block; width: 70%; height: 70%; margin: 0 auto; pointer-events: none; }
+.mark.x::before, .mark.x::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 70%; height: 10%; background: var(--x-color); border-radius: 4px; transform-origin: center;
+}
+.mark.x::before { transform: translate(-50%, -50%) rotate(45deg); }
+.mark.x::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.mark.o {
+  border: 8% solid transparent; /* placeholder to keep size */
+}
+.mark.o::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 72%; height: 72%; border-radius: 50%; border: 6px solid var(--o-color); transform: translate(-50%, -50%);
+}
+
+/* Modal / Notifications */
+.modal { position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,0.35); backdrop-filter: blur(4px); z-index: 100; padding: 16px; }
+.modal.hidden { display: none; }
+.modal-card {
+  background: var(--bg-panel);
+  color: var(--text-dark);
+  padding: 28px 24px;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.12);
+  text-align:center;
+  border: 1px solid #E0E0E0;
+  min-width: 260px;
+  animation: modal-pop .22s ease-out both;
+}
+.result-title { margin: 0 0 16px; color: var(--text-dark); font-size: 20px; font-weight: 700; }
+.modal-actions { display:flex; gap:14px; justify-content:center; margin-top: 10px; }
+
+/* State accents */
+.modal-card.status-win { box-shadow: 0 12px 32px rgba(67,160,71,.25), 0 2px 6px rgba(0,0,0,.12); border-top: 4px solid var(--notif-win); }
+.modal-card.status-lose { box-shadow: 0 12px 32px rgba(229,57,53,.25), 0 2px 6px rgba(0,0,0,.12); border-top: 4px solid var(--notif-lose); }
+.modal-card.status-draw { box-shadow: 0 12px 32px rgba(251,140,0,.22), 0 2px 6px rgba(0,0,0,.12); border-top: 4px solid var(--notif-draw); }
+
+@keyframes modal-pop {
+  from { transform: translateY(8px) scale(.98); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Status colors */
+.status-win { color: var(--notif-win); }
+.status-lose { color: var(--notif-lose); }
+.status-draw { color: var(--notif-draw); }
+
+.hidden { display: none; }
+.center { display:flex; align-items:center; justify-content:center; height: 70vh; }
+
+/* --- Caro --- */
+.caro-board-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  background: var(--bg-panel);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 0;
+  overflow: hidden; /* we will fit the board to avoid scrollbars */
+  height: auto; /* JS will set exact height to match computed cell size */
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.caro-board {
+  --cols: 30;
+  --rows: 30;
+  --gap: 1px;
+  --cell: 20px; /* will be updated by JS to fit container */
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-template-rows: repeat(var(--rows), var(--cell));
+  gap: var(--gap);
+  width: 100%;
+  height: 100%;
+}
+
+.caro-cell {
+  width: var(--cell); height: var(--cell);
+  background: transparent;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--grid);
+  position: relative;
+  cursor: pointer;
+}
+.caro-cell:hover { background: var(--cell-hover-bg); box-shadow: inset 0 0 0 1px var(--cell-hover), 0 6px 16px rgba(255,235,59,.22); transform: translateY(-1px); }
+.caro-cell { transition: background .12s ease, box-shadow .12s ease, transform .08s ease; }
+
+/* Links subtle underline reveal */
+a.btn, .btn { text-decoration: none; }
+a.btn:hover, .btn:hover { text-decoration: none !important; }
+.caro-cell.win { box-shadow: inset 0 0 0 2px var(--win-yellow), 0 0 10px rgba(255,152,0,.45); }
+/* Last move highlight (Caro) */
+.caro-cell.last-x { box-shadow: inset 0 0 0 2px rgba(41,98,255,.9), 0 0 10px rgba(41,98,255,.35); }
+.caro-cell.last-o { box-shadow: inset 0 0 0 2px rgba(67,160,71,.9), 0 0 10px rgba(67,160,71,.35); }
+
+/* Colors for stones */
+.caro-cell.x { color: var(--x-color); }
+.caro-cell.o { color: var(--o-color); }
+
+/* Render X and O as simple marks for tiny cells */
+.caro-cell.x::before,
+.caro-cell.x::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: calc(var(--cell) * 0.78);
+  height: clamp(2px, calc(var(--cell) * 0.16), 4px);
+  background: var(--x-color);
+  border-radius: 2px;
+  transform-origin: center;
+  z-index: 2;
+  filter: drop-shadow(0 0 1px rgba(0,0,0,.25));
+}
+.caro-cell.x::before { transform: translate(-50%, -50%) rotate(45deg); }
+.caro-cell.x::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.caro-cell.o::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: calc(var(--cell) * 0.64);
+  height: calc(var(--cell) * 0.64);
+  border-radius: 50%;
+  border: clamp(2px, calc(var(--cell) * 0.14), 4px) solid var(--o-color);
+  transform: translate(-50%, -50%);
+  box-shadow: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 1px rgba(0,0,0,.25));
+}
